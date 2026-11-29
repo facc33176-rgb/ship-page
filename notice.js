@@ -27,6 +27,7 @@
   window.Notice={show(o){queue.push(o);next()}};
   /* 演示 */
   const toast=t=>{try{const e=document.getElementById('toast');if(!e)return;e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}catch(e){}};
-  setTimeout(()=>{Notice.show({kind:'update',text:'<b>船修好了一处</b> · 点一下换上',act:'换上',onAct:()=>toast('（演示）换上了，接上以后这里会刷新到新版本')});
+  const demo=()=>setTimeout(()=>{Notice.show({kind:'update',text:'<b>船修好了一处</b> · 点一下换上',act:'换上',onAct:()=>toast('（演示）换上了，接上以后这里会刷新到新版本')});
     Notice.show({kind:'call',text:'<b>电话刚断了一下</b> · 点一下接回',act:'接回',onAct:()=>toast('（演示）接上以后这里回到你们的通话页')})},4000);
+  if(window.GATE_ON)addEventListener('gate-open',demo,{once:true});else demo();
 })();
